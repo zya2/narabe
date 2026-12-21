@@ -18,7 +18,7 @@
     <div
       data-generated-space-root=""
     ></div>
-  <script data-sd-seed>window.__SD_SEED_PROJECTS__=[];</script><script data-hatch-cvm-bundle>(() => {
+  <script data-sd-seed>window.__SD_STANDALONE__=true;window.__SD_SEED_PROJECTS__=[];</script><script data-hatch-cvm-bundle>(() => {
   var __defProp = Object.defineProperty;
   var __getOwnPropNames = Object.getOwnPropertyNames;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -1606,22 +1606,22 @@ c1(ir, {
   unstable_shouldYield: () => ys,
   unstable_wrapCallback: () => vm
 }, {
-  unstable_now: KL => va = KL,
-  unstable_IdlePriority: KL => cs = KL,
-  unstable_ImmediatePriority: KL => ps = KL,
-  unstable_LowPriority: KL => gs = KL,
-  unstable_NormalPriority: KL => sr = KL,
-  unstable_Profiling: KL => hm = KL,
-  unstable_UserBlockingPriority: KL => ms = KL,
-  unstable_cancelCallback: KL => hs = KL,
-  unstable_forceFrameRate: KL => xm = KL,
-  unstable_getCurrentPriorityLevel: KL => xs = KL,
-  unstable_next: KL => bm = KL,
-  unstable_requestPaint: KL => bs = KL,
-  unstable_runWithPriority: KL => ym = KL,
-  unstable_scheduleCallback: KL => dr = KL,
-  unstable_shouldYield: KL => ys = KL,
-  unstable_wrapCallback: KL => vm = KL
+  unstable_now: JL => va = JL,
+  unstable_IdlePriority: JL => cs = JL,
+  unstable_ImmediatePriority: JL => ps = JL,
+  unstable_LowPriority: JL => gs = JL,
+  unstable_NormalPriority: JL => sr = JL,
+  unstable_Profiling: JL => hm = JL,
+  unstable_UserBlockingPriority: JL => ms = JL,
+  unstable_cancelCallback: JL => hs = JL,
+  unstable_forceFrameRate: JL => xm = JL,
+  unstable_getCurrentPriorityLevel: JL => xs = JL,
+  unstable_next: JL => bm = JL,
+  unstable_requestPaint: JL => bs = JL,
+  unstable_runWithPriority: JL => ym = JL,
+  unstable_scheduleCallback: JL => dr = JL,
+  unstable_shouldYield: JL => ys = JL,
+  unstable_wrapCallback: JL => vm = JL
 });
 var Kt = class {
   constructor() {
@@ -3677,7 +3677,7 @@ var Sg = (e, t, a) => {
   }) => e.isError && !t.isReset() && !e.isFetching && l && (r && e.data === void 0 || Qr(a, [e.error, l]));
 var Cg = rr(!1),
   kg = () => or(Cg),
-  E5 = Cg.Provider;
+  N5 = Cg.Provider;
 var Ig = e => {
     if (e.suspense) {
       let a = r => r === "static" ? r : Math.max(r ?? 1000, 1000),
@@ -4702,7 +4702,7 @@ function dm() {
   if (typeof globalThis.crypto?.randomUUID === "function") return globalThis.crypto.randomUUID();
   return `space-action-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 }
-var QL = Gg({
+var KL = Gg({
   isKnownCall: e => Jr.has(e) || ns.has(e),
   refresh: () => {
     Eu(At);
@@ -23546,12 +23546,13 @@ GOODS | #`,
 var Ht = [...Ui, ...zb];
 var Zo = im();
 var Ob = "saitodezainsohuto.projects.v1",
-  Op = !1,
+  US = typeof window < "u" && window.__SD_STANDALONE__ === !0,
+  Op = US,
   Zd = null;
 function Np() {
   return Op;
 }
-function US() {
+function qS() {
   let e = window.__SD_SEED_PROJECTS__;
   if (!Array.isArray(e)) return [];
   return e.filter(t => Boolean(t) && typeof t === "object" && typeof t.id === "number" && typeof t.name === "string" && typeof t.data === "string");
@@ -23565,7 +23566,7 @@ function Fi() {
       if (Array.isArray(a)) return a;
     }
   } catch {}
-  let e = US();
+  let e = qS();
   if (e.length > 0) Kd(e);
   return e;
 }
@@ -23578,12 +23579,18 @@ function Kd(e) {
 function Eb(e) {
   return [...e].sort((t, a) => a.updated_at.localeCompare(t.updated_at));
 }
+var PS = 4000;
 async function $i(e, t) {
   if (Op) return t();
+  let a;
   try {
-    return await e();
+    return await Promise.race([e(), new Promise((l, r) => {
+      a = setTimeout(() => r(Error("server timeout")), PS);
+    })]);
   } catch {
     return Op = !0, t();
+  } finally {
+    if (a !== void 0) clearTimeout(a);
   }
 }
 var er = {
@@ -23690,7 +23697,7 @@ async function Nb(e) {
     return null;
   }
   if (!Array.from(t.querySelectorAll("script")).some(h => !h.getAttribute("src") && (h.textContent ?? "").length > 1e5)) return null;
-  let n = `<script data-sd-seed>window.__SD_SEED_PROJECTS__=${JSON.stringify(e).replace(/</g, "\\u003c")};<\/script>`,
+  let n = `<script data-sd-seed>window.__SD_STANDALONE__=true;window.__SD_SEED_PROJECTS__=${JSON.stringify(e).replace(/</g, "\\u003c")};<\/script>`,
     d = `<!doctype html>
 ${t.outerHTML}`,
     u = d.indexOf("<script");
@@ -23701,11 +23708,11 @@ ${t.outerHTML}`,
 function z(e) {
   return e.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
-var qS = new Set(["font-weight", "line-height", "opacity", "column-count", "z-index", "flex", "flex-grow", "flex-shrink", "order"]);
+var FS = new Set(["font-weight", "line-height", "opacity", "column-count", "z-index", "flex", "flex-grow", "flex-shrink", "order"]);
 function vt(e) {
   return Object.entries(e).filter(([, t]) => t !== void 0 && t !== null && t !== "").map(([t, a]) => {
     let l = t.replace(/[A-Z]/g, o => `-${o.toLowerCase()}`),
-      r = typeof a === "number" && !qS.has(l) ? `${a}px` : String(a);
+      r = typeof a === "number" && !FS.has(l) ? `${a}px` : String(a);
     return `${l}:${r}`;
   }).join(";");
 }
@@ -23964,7 +23971,7 @@ function Hp(e) {
       return "";
   }
 }
-function PS(e, t) {
+function $S(e, t) {
   let a = e.global,
     l = e.sections.filter(b => b.visible).map(b => Up(e, b)).join(`
 `),
@@ -24059,7 +24066,7 @@ ${v}
 }
 function Hb(e, t) {
   let a = e.global;
-  if (Jl(e.pack)) return PS(e, t);
+  if (Jl(e.pack)) return $S(e, t);
   if (e.pack === "personalPhoto" && e.pages && e.pages.length > 0) {
     let r = e.pages.map((d, u) => {
         let f = d.breadcrumb.split(">").map(v => v.trim()).filter(Boolean).map((v, b) => {
@@ -24178,7 +24185,7 @@ function Jd(e, t, a) {
     o = document.createElement("a");
   __tunnel.setUrlProp(o, "href", r), o.download = e, document.body.appendChild(o), o.click(), o.remove(), setTimeout(() => URL.revokeObjectURL(r), 4000);
 }
-var FS = {
+var _S = {
     pc: 1120,
     tablet: 768,
     phone: 390
@@ -24328,7 +24335,7 @@ function ha({
     children: e
   });
 }
-function $S({
+function GS({
   packId: e
 }) {
   if (e === "personalPhoto") return m("div", {
@@ -25056,7 +25063,7 @@ function Ub() {
       })]
     })
   });
-  let jr = FS[h],
+  let jr = _S[h],
     Ge = n.pages?.find(i => i.id === ji) ?? n.pages?.[0] ?? null,
     su = Ge?.sections ?? n.sections,
     Da = Ht.find(i => i.id === n.pack),
@@ -27468,7 +27475,7 @@ function Ub() {
               onClick: () => he(H),
               "aria-label": St,
               className: "block w-full text-left",
-              children: [s($S, {
+              children: [s(GS, {
                 packId: H.id
               }), m("span", {
                 className: "mt-3 flex flex-wrap items-center gap-2 pr-8",
